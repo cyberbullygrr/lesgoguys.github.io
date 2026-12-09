@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPNM Set 03 — Odd &amp; Even Classification</title>
+  <style>
+    /* =========================================================================
+       MODERN MINIMALIST MONOCHROME DESIGN SYSTEM
+       Pure black (#000000), dark charcoal surfaces (#0a0a0a / #111111),
+       crisp white outlines & text, refined gray (#a1a1aa), zero color accents.
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-elevated: #111111;
+      --surface-hover: #18181b;
+      --border: rgba(255, 255, 255, 0.18);
+      --border-strong: rgba(255, 255, 255, 0.45);
+      --border-solid: #ffffff;
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       SUBTLE ANIMATIONS
+       ========================================================================= */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .shake {
+      animation: gentleShake 0.34s ease-in-out;
+    }
+
+    /* =========================================================================
+       TYPOGRAPHY & BUTTONS
+       ========================================================================= */
+    h1, h2, h3 {
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem; /* 15px */
+    }
+
+    .mono-sm {
+      font-family: var(--font-mono);
+      font-size: 0.875rem; /* 14px */
+    }
+
+    button {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), opacity var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--border-solid);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg);
+      border: 1px solid var(--text-primary);
+      padding: 12px 22px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: #e4e4e7;
+      border-color: #e4e4e7;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-solid);
+      background-color: var(--surface-elevated);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      font-size: 0.9375rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      background-color: var(--surface-elevated);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      font-size: 0.875rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* =========================================================================
+       MINIMALIST TOP HEADER & 5-STEP PROGRESS BAR
+       ========================================================================= */
+    .top-header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      font-size: 1.5rem; /* 24px */
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-sub {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      background-color: transparent;
+      transition: all var(--transition);
+    }
+
+    .step-pill .step-num {
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .step-pill.done {
+      color: var(--text-secondary);
+      border-color: var(--border);
+      background-color: var(--surface);
+    }
+
+    .step-pill.done .step-num {
+      border-color: var(--text-secondary);
+      color: var(--text-primary);
+    }
+
+    .step-pill.active {
+      color: var(--bg);
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .step-pill.active .step-num {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      border-color: var(--bg);
+    }
+
+    .step-divider {
+      width: 14px;
+      height: 1px;
+      background-color: var(--border);
+    }
+
+    /* =========================================================================
+       STAGE 0: INTERACTIVE TUTORIAL BRIEFING
+       ========================================================================= */
+    .tutorial-stage {
+      min-height: 58vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tutorial-card {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .tutorial-card:hover {
+      border-color: var(--border-solid);
+    }
+
+    .tutorial-card:focus-visible {
+      outline: 2px solid var(--border-solid);
+      outline-offset: 4px;
+    }
+
+    .tut-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .tut-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .tut-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      transition: all var(--transition);
+    }
+
+    .tut-dot.active {
+      width: 24px;
+      border-radius: var(--radius-pill);
+      background-color: var(--text-primary);
+    }
+
+    .tut-title {
+      font-size: 2rem; /* 32px */
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .tut-body {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      min-height: 132px;
+    }
+
+    .tut-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tut-example {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tut-footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tut-continue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .tut-skip {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .tut-skip:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .tutorial-card {
+        padding: 28px 22px;
+      }
+      .tut-title {
+        font-size: 1.625rem;
+      }
+    }
+
+    /* =========================================================================
+       MAIN SECTION CONTAINERS (STEPS 1 - 4)
+       ========================================================================= */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.875rem; /* 30px */
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 620px;
+    }
+
+    /* Segmented Pill Selector */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background-color: var(--text-primary);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .status-summary {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .status-summary strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       STUDENT CARDS & INPUTS
+       ========================================================================= */
+    .student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .student-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: border-color var(--transition);
+    }
+
+    .student-card:focus-within {
+      border-color: var(--border-strong);
+    }
+
+    .student-card.has-error {
+      border-color: var(--border-solid);
+      box-shadow: 0 0 0 1px var(--border-solid);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background-color: var(--bg);
+    }
+
+    .pill-badge.inverted {
+      background-color: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    .pill-badge.error-pill {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      border-color: var(--border-solid);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.875rem; /* 14px */
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .field-group input {
+      width: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 1rem; /* 16px */
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field-group input.id-input {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+    }
+
+    .field-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-group input:focus {
+      border-color: var(--border-solid);
+      box-shadow: 0 0 0 1px var(--border-solid);
+    }
+
+    .field-group input.input-invalid {
+      border-color: var(--border-solid);
+    }
+
+    .inline-error {
+      margin-top: 8px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      display: none;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .inline-error.visible {
+      display: flex;
+    }
+
+    /* Live Extraction Readout inside Student Card */
+    .readout-bar {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .readout-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .id-chars {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .char-extracted {
+      background-color: var(--text-primary);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .val-highlight {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .binary-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .lsb-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--text-primary);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-left: 2px;
+    }
+
+    /* Validation Summary Alert */
+    .alert-banner {
+      margin-bottom: 24px;
+      padding: 18px 20px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-solid);
+      border-radius: var(--radius-md);
+    }
+
+    .alert-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .alert-list {
+      margin-left: 22px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .alert-list li {
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================================
+       PARITY RESULTS (STEPS 2 & 3)
+       ========================================================================= */
+    .metric-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .metric-label {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .metric-op {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .result-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .result-row {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .result-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .result-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .result-name {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .result-id {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .result-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    /* =========================================================================
+       STEP 4: RECORDS TABLE & EMU8086 OUTPUT LOG
+       ========================================================================= */
+    .table-container {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 14px 18px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+    }
+
+    td {
+      padding: 16px 18px;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .log-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .log-header {
+      padding: 14px 20px;
+      background-color: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .log-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .log-body {
+      padding: 20px;
+      background-color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.875rem; /* 14px */
+      line-height: 1.6;
+      color: var(--text-secondary);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    /* =========================================================================
+       FOOTER NAVIGATION BAR
+       ========================================================================= */
+    .action-footer {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =======================================================================
+         MINIMALIST TOP HEADER
+         ======================================================================= -->
+    <header class="top-header">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">UPNM Set 03</div>
+          <div class="brand-sub">Odd &amp; Even Classification &middot; 8086</div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btnHeaderTutorial" class="btn-ghost btn-sm">Tutorial</button>
+          <button type="button" id="btnHeaderReset" class="btn-ghost btn-sm">Reset</button>
+        </div>
+      </div>
+
+      <nav class="stepper" aria-label="Simulation Progress">
+        <div id="step-pill-0" class="step-pill active"><span class="step-num">0</span>Briefing</div>
+        <div class="step-divider"></div>
+        <div id="step-pill-1" class="step-pill"><span class="step-num">1</span>Group Input</div>
+        <div class="step-divider"></div>
+        <div id="step-pill-2" class="step-pill"><span class="step-num">2</span>Task A: Even</div>
+        <div class="step-divider"></div>
+        <div id="step-pill-3" class="step-pill"><span class="step-num">3</span>Task B: Odd</div>
+        <div class="step-divider"></div>
+        <div id="step-pill-4" class="step-pill"><span class="step-num">4</span>Records</div>
+      </nav>
+    </header>
+
+    <!-- =======================================================================
+         STAGE 0: INTERACTIVE TUTORIAL BRIEFING
+         ======================================================================= -->
+    <main id="stageTutorial" class="tutorial-stage">
+      <div id="tutorialCard" class="tutorial-card animate-in" role="button" tabindex="0" aria-label="Tutorial Briefing. Click anywhere or press Enter to continue.">
+        <div class="tut-top">
+          <span id="tutStepLabel" class="tut-badge">Briefing 1 / 4</span>
+          <div id="tutDots" class="tut-dots" aria-hidden="true"></div>
+        </div>
+
+        <h1 id="tutTitle" class="tut-title"></h1>
+        <div id="tutBody" class="tut-body"></div>
+
+        <div class="tut-footer">
+          <span class="tut-continue">
+            Click anywhere to continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+          <button type="button" id="btnSkipTutorial" class="tut-skip">Skip tutorial</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =======================================================================
+         STEP 1: ENTER GROUP MEMBERS (STRICTLY GATED)
+         ======================================================================= -->
+    <main id="stageStep1" class="hidden animate-in">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Step 1 of 4</div>
+          <h1 class="section-title">Enter Group Members</h1>
+          <p class="section-desc">Provide valid names and alphanumeric Matric IDs for all group members to unlock classification.</p>
+        </div>
+        <button type="button" id="btnLoadSample" class="btn-secondary btn-sm">Load Sample Data</button>
+      </div>
+
+      <!-- Top Validation Summary Alert (Shown only when Next is clicked with errors) -->
+      <div id="step1Alert" class="alert-banner hidden" role="alert">
+        <div class="alert-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Please resolve the following before continuing:</span>
+        </div>
+        <ul id="step1AlertList" class="alert-list"></ul>
+      </div>
+
+      <div class="controls-bar">
+        <div class="segmented-control" role="group" aria-label="Group Size">
+          <button type="button" id="btnSize2" class="seg-btn active">2 Members</button>
+          <button type="button" id="btnSize3" class="seg-btn">3 Members</button>
+        </div>
+        <div id="validCounter" class="status-summary"><strong>0</strong> of 2 ready</div>
+      </div>
+
+      <div id="studentCards" class="student-list"></div>
+
+      <div class="action-footer">
+        <span style="font-size: 0.875rem; color: var(--text-muted);">
+          Extracted values must be between 1 and 99.
+        </span>
+        <button type="button" id="btnStep1Next" class="btn-primary">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- =======================================================================
+         STEP 2: TASK A — EVEN VALUES
+         ======================================================================= -->
+    <main id="stageStep2" class="hidden animate-in">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Step 2 of 4 &middot; Task A</div>
+          <h1 class="section-title">Even Extracted Values</h1>
+          <p class="section-desc">Students whose extracted integer has a Least Significant Bit of 0.</p>
+        </div>
+      </div>
+
+      <div id="taskAContent"></div>
+
+      <div class="action-footer">
+        <button type="button" id="btnBackToStep1" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          Back to Group
+        </button>
+        <button type="button" id="btnNextToOdd" class="btn-primary">
+          Next: Odd Values
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- =======================================================================
+         STEP 3: TASK B — ODD VALUES
+         ======================================================================= -->
+    <main id="stageStep3" class="hidden animate-in">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Step 3 of 4 &middot; Task B</div>
+          <h1 class="section-title">Odd Extracted Values</h1>
+          <p class="section-desc">Students whose extracted integer has a Least Significant Bit of 1.</p>
+        </div>
+      </div>
+
+      <div id="taskBContent"></div>
+
+      <div class="action-footer">
+        <button type="button" id="btnBackToEven" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          Back to Even
+        </button>
+        <button type="button" id="btnNextToRecords" class="btn-primary">
+          Next: Full Records
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- =======================================================================
+         STEP 4: ENTERED RECORDS & EMU8086 OUTPUT LOG
+         ======================================================================= -->
+    <main id="stageStep4" class="hidden animate-in">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Step 4 of 4 &middot; Summary</div>
+          <h1 class="section-title">Entered Records &amp; Output</h1>
+          <p class="section-desc">Complete classification summary and faithful emu8086 DOS console output.</p>
+        </div>
+      </div>
+
+      <div id="recordsTableWrap" class="table-container"></div>
+
+      <div class="log-panel">
+        <div class="log-header">
+          <span class="log-title">emu8086 Output Log</span>
+          <button type="button" id="btnToggleLog" class="btn-ghost btn-sm">Hide Log</button>
+        </div>
+        <div id="emuOutputLog" class="log-body"></div>
+      </div>
+
+      <div class="action-footer">
+        <div class="footer-group">
+          <button type="button" id="btnBackToOdd" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            Back
+          </button>
+          <button type="button" id="btnEditGroup" class="btn-secondary">Edit Group Members</button>
+        </div>
+        <button type="button" id="btnNewSession" class="btn-primary">Start New Session</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const MAX_LEN = 25;
+
+      // =======================================================================
+      // TUTORIAL SLIDES (4 CLEAN, SPACIOUS SLIDES)
+      // =======================================================================
+      const TUTORIAL_SLIDES = [
+        {
+          title: 'Welcome to UPNM Microprocessor PBL (Set 03)',
+          html: `
+            <p>This interactive simulation ports the <strong>8086 Odd &amp; Even Classification System</strong> into a guided step-by-step workflow.</p>
+            <p style="margin-top: 12px;">You will register your group members, extract 8-bit integer keys from their Matric IDs, and classify each value by parity.</p>
+          `
+        },
+        {
+          title: 'Step 1 Input Rules',
+          html: `
+            <p>Select a group size of <strong>N = 2</strong> or <strong>N = 3</strong> members. For each student, enter:</p>
+            <div class="tut-example">
+              <span>• Short Name: max 25 characters, cannot be empty</span>
+              <span>• Matric ID: alphanumeric (0–9, A–Z), ending in ≥ 2 digits</span>
+            </div>
+          `
+        },
+        {
+          title: 'Value Extraction Rule',
+          html: `
+            <p>The last 2 digits of the Matric ID are parsed as an integer (1–99). If the ID ends in <strong>00</strong>, the system scans left for the first nonzero digit (1–9).</p>
+            <div class="tut-example">
+              <span>UPNM22014  →  14</span>
+              <span>ST2230500  →  5  (00 fallback scan)</span>
+            </div>
+          `
+        },
+        {
+          title: 'Parity Classification',
+          html: `
+            <p>Each extracted integer is evaluated by isolating its Least Significant Bit using the 8086 instruction <strong>AND AL, 01h</strong>:</p>
+            <div class="tut-example">
+              <span>LSB = 0  →  Task A (Even Values)</span>
+              <span>LSB = 1  →  Task B (Odd Values)</span>
+            </div>
+          `
+        }
+      ];
+
+      // =======================================================================
+      // APPLICATION STATE
+      // =======================================================================
+      const state = {
+        stage: 0,           // 0 = Briefing, 1 = Input, 2 = Even, 3 = Odd, 4 = Records
+        maxUnlocked: 0,
+        tutIndex: 0,
+        groupN: 2,
+        logVisible: true,
+        drafts: [
+          { name: '', id: '' },
+          { name: '', id: '' },
+          { name: '', id: '' }
+        ],
+        students: []        // Validated records: { name, id, val, highlightIndices }
+      };
+
+      // =======================================================================
+      // EXACT EMU8086 VALIDATION & EXTRACTION LOGIC (Code Task 03.asm)
+      // =======================================================================
+      function validateName(raw) {
+        if (typeof raw !== 'string' || raw.length === 0 || raw.trim().length === 0) {
+          return {
+            valid: false,
+            value: '',
+            error: 'Name cannot be empty.'
+          };
+        }
+        if (raw.length > MAX_LEN) {
+          return {
+            valid: false,
+            value: '',
+            error: 'Name cannot exceed 25 characters.'
+          };
+        }
+        return { valid: true, value: raw.trim(), error: null };
+      }
+
+      function extractIdValue(raw) {
+        const id = typeof raw === 'string' ? raw : '';
+
+        if (id.length < 2 || id.length > MAX_LEN || !/^[A-Za-z0-9]+$/.test(id)) {
+          return {
+            valid: false,
+            val: null,
+            highlightIndices: [],
+            error: 'Must be alphanumeric and end with at least 2 digits.'
+          };
+        }
+
+        const len = id.length;
+        const cTens = id[len - 2];
+        const cOnes = id[len - 1];
+
+        if (!/[0-9]/.test(cTens) || !/[0-9]/.test(cOnes)) {
+          return {
+            valid: false,
+            val: null,
+            highlightIndices: [],
+            error: 'Must be alphanumeric and end with at least 2 digits.'
+          };
+        }
+
+        const lastTwo = (cTens.charCodeAt(0) - 48) * 10 + (cOnes.charCodeAt(0) - 48);
+
+        if (lastTwo >= 1 && lastTwo <= 99) {
+          return {
+            valid: true,
+            val: lastTwo,
+            highlightIndices: [len - 2, len - 1],
+            error: null
+          };
+        }
+
+        // Final pair is "00": scan backwards from index (len - 3) down to 0
+        for (let i = len - 3; i >= 0; i--) {
+          const ch = id[i];
+          if (ch >= '1' && ch <= '9') {
+            return {
+              valid: true,
+              val: ch.charCodeAt(0) - 48,
+              highlightIndices: [i],
+              error: null
+            };
+          }
+        }
+
+        return {
+          valid: false,
+          val: null,
+          highlightIndices: [],
+          error: 'Final digits are 00 and no nonzero digit found earlier (1–99).'
+        };
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toBinary8(num) {
+        return (num & 0xff).toString(2).padStart(8, '0');
+      }
+
+      function renderBinaryHtml(num) {
+        const bin = toBinary8(num);
+        return `<span>${bin.slice(0, 7)}</span><span class="lsb-pill" title="LSB (AND AL, 01h)">${bin.slice(7)}</span>`;
+      }
+
+      function renderIdHighlightHtml(id, indices) {
+        if (!id) return '&mdash;';
+        const set = new Set(indices);
+        let out = '';
+        for (let i = 0; i < id.length; i++) {
+          const ch = escapeHtml(id[i]);
+          out += set.has(i) ? `<span class="char-extracted">${ch}</span>` : ch;
+        }
+        return out;
+      }
+
+      // =======================================================================
+      // NAVIGATION & STEPPER SYNC
+      // =======================================================================
+      function updateStepper() {
+        for (let i = 0; i <= 4; i++) {
+          const pill = document.getElementById(`step-pill-${i}`);
+          pill.classList.remove('active', 'done');
+          if (i === state.stage) {
+            pill.classList.add('active');
+          } else if (i < state.stage || i <= state.maxUnlocked) {
+            pill.classList.add('done');
+          }
+        }
+      }
+
+      function setStage(stageNum) {
+        state.stage = stageNum;
+        if (stageNum > state.maxUnlocked) {
+          state.maxUnlocked = stageNum;
+        }
+
+        document.getElementById('stageTutorial').classList.toggle('hidden', stageNum !== 0);
+        document.getElementById('stageStep1').classList.toggle('hidden', stageNum !== 1);
+        document.getElementById('stageStep2').classList.toggle('hidden', stageNum !== 2);
+        document.getElementById('stageStep3').classList.toggle('hidden', stageNum !== 3);
+        document.getElementById('stageStep4').classList.toggle('hidden', stageNum !== 4);
+
+        updateStepper();
+
+        if (stageNum === 0) renderTutorialSlide();
+        else if (stageNum === 1) renderStep1();
+        else if (stageNum === 2) renderParityStage(0, 'taskAContent');
+        else if (stageNum === 3) renderParityStage(1, 'taskBContent');
+        else if (stageNum === 4) renderRecordsStage();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =======================================================================
+      // STAGE 0: TUTORIAL BRIEFING
+      // =======================================================================
+      function renderTutorialSlide() {
+        const slide = TUTORIAL_SLIDES[state.tutIndex];
+        document.getElementById('tutStepLabel').textContent = `Briefing ${state.tutIndex + 1} / ${TUTORIAL_SLIDES.length}`;
+        document.getElementById('tutTitle').textContent = slide.title;
+        document.getElementById('tutBody').innerHTML = slide.html;
+
+        const dotsEl = document.getElementById('tutDots');
+        dotsEl.innerHTML = TUTORIAL_SLIDES.map((_, idx) =>
+          `<span class="tut-dot ${idx === state.tutIndex ? 'active' : ''}"></span>`
+        ).join('');
+      }
+
+      function advanceTutorial() {
+        if (state.stage !== 0) return;
+        if (state.tutIndex < TUTORIAL_SLIDES.length - 1) {
+          state.tutIndex++;
+          renderTutorialSlide();
+        } else {
+          setStage(1);
+        }
+      }
+
+      document.getElementById('tutorialCard').addEventListener('click', function (e) {
+        if (e.target.closest('#btnSkipTutorial')) return;
+        advanceTutorial();
+      });
+
+      document.getElementById('btnSkipTutorial').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setStage(1);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (state.stage === 0 && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          advanceTutorial();
+        }
+      });
+
+      // =======================================================================
+      // STEP 1: GROUP INPUT & LIVE MICROPROCESSOR READOUT
+      // =======================================================================
+      function updateCardState(i) {
+        const card = document.getElementById(`student-card-${i}`);
+        const badge = document.getElementById(`badge-${i}`);
+        const nameInput = document.getElementById(`name-input-${i}`);
+        const idInput = document.getElementById(`id-input-${i}`);
+        const nameErr = document.getElementById(`name-err-${i}`);
+        const idErr = document.getElementById(`id-err-${i}`);
+        const readout = document.getElementById(`readout-${i}`);
+
+        if (!card) return;
+
+        const rawName = state.drafts[i].name;
+        const rawId = state.drafts[i].id;
+        const nameRes = validateName(rawName);
+        const idRes = extractIdValue(rawId);
+
+        if (rawName.length > 0 && !nameRes.valid) {
+          nameInput.classList.add('input-invalid');
+          nameErr.textContent = nameRes.error;
+          nameErr.classList.add('visible');
+        } else {
+          nameInput.classList.remove('input-invalid');
+          nameErr.classList.remove('visible');
+        }
+
+        if (rawId.length > 0 && !idRes.valid) {
+          idInput.classList.add('input-invalid');
+          idErr.textContent = idRes.error;
+          idErr.classList.add('visible');
+        } else {
+          idInput.classList.remove('input-invalid');
+          idErr.classList.remove('visible');
+        }
+
+        card.classList.remove('has-error');
+        badge.classList.remove('inverted', 'error-pill');
+
+        if (nameRes.valid && idRes.valid) {
+          badge.classList.add('inverted');
+          badge.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Valid`;
+        } else if ((rawName.length > 0 && !nameRes.valid) || (rawId.length > 0 && !idRes.valid)) {
+          badge.classList.add('error-pill');
+          badge.textContent = 'Check input';
+        } else {
+          badge.textContent = 'Pending';
+        }
+
+        if (idRes.valid) {
+          const isEven = (idRes.val & 1) === 0;
+          readout.innerHTML = `
+            <div class="readout-group">
+              <span>Matric ID</span>
+              <span class="id-chars">${renderIdHighlightHtml(rawId, idRes.highlightIndices)}</span>
+              <span>&rarr;</span>
+              <span class="val-highlight">${idRes.val}</span>
+            </div>
+            <div class="binary-wrap">
+              <span>8-bit</span>
+              <span>${renderBinaryHtml(idRes.val)}</span>
+              <span class="pill-badge ${isEven ? 'inverted' : ''}" style="padding: 2px 10px; font-size: 0.75rem;">${isEven ? 'Even' : 'Odd'}</span>
+            </div>
+          `;
+        } else {
+          readout.innerHTML = `
+            <div class="readout-group">
+              <span>Matric ID</span>
+              <span class="id-chars">${rawId ? escapeHtml(rawId) : '&mdash;'}</span>
+            </div>
+            <div class="binary-wrap" style="color: var(--text-muted);">
+              <span>8-bit</span>
+              <span>--------</span>
+            </div>
+          `;
+        }
+
+        updateValidCounter();
+      }
+
+      function updateValidCounter() {
+        let validCount = 0;
+        for (let i = 0; i < state.groupN; i++) {
+          if (validateName(state.drafts[i].name).valid && extractIdValue(state.drafts[i].id).valid) {
+            validCount++;
+          }
+        }
+        document.getElementById('validCounter').innerHTML = `<strong>${validCount}</strong> of ${state.groupN} ready`;
+      }
+
+      function renderStep1() {
+        document.getElementById('btnSize2').classList.toggle('active', state.groupN === 2);
+        document.getElementById('btnSize3').classList.toggle('active', state.groupN === 3);
+        document.getElementById('step1Alert').classList.add('hidden');
+
+        const container = document.getElementById('studentCards');
+        container.innerHTML = '';
+
+        for (let i = 0; i < state.groupN; i++) {
+          const card = document.createElement('div');
+          card.id = `student-card-${i}`;
+          card.className = 'student-card';
+          card.innerHTML = `
+            <div class="card-header">
+              <span class="card-label">Student #${i + 1}</span>
+              <span id="badge-${i}" class="pill-badge">Pending</span>
+            </div>
+            <div class="input-grid">
+              <div class="field-group">
+                <label for="name-input-${i}">Short Name</label>
+                <input
+                  type="text"
+                  id="name-input-${i}"
+                  maxlength="25"
+                  placeholder="e.g. Ali"
+                  value="${escapeHtml(state.drafts[i].name)}"
+                  autocomplete="off"
+                />
+                <div id="name-err-${i}" class="inline-error"></div>
+              </div>
+              <div class="field-group">
+                <label for="id-input-${i}">Matric ID</label>
+                <input
+                  type="text"
+                  id="id-input-${i}"
+                  class="id-input"
+                  maxlength="25"
+                  placeholder="e.g. UPNM22014 or ST2230500"
+                  value="${escapeHtml(state.drafts[i].id)}"
+                  autocomplete="off"
+                />
+                <div id="id-err-${i}" class="inline-error"></div>
+              </div>
+            </div>
+            <div id="readout-${i}" class="readout-bar"></div>
+          `;
+          container.appendChild(card);
+
+          document.getElementById(`name-input-${i}`).addEventListener('input', function (e) {
+            state.drafts[i].name = e.target.value;
+            document.getElementById('step1Alert').classList.add('hidden');
+            state.maxUnlocked = 1;
+            updateStepper();
+            updateCardState(i);
+          });
+
+          document.getElementById(`id-input-${i}`).addEventListener('input', function (e) {
+            state.drafts[i].id = e.target.value;
+            document.getElementById('step1Alert').classList.add('hidden');
+            state.maxUnlocked = 1;
+            updateStepper();
+            updateCardState(i);
+          });
+
+          updateCardState(i);
+        }
+      }
+
+      // Gated Next → Validation
+      document.getElementById('btnStep1Next').addEventListener('click', function () {
+        const errors = [];
+        const validated = [];
+        let firstBadInput = null;
+
+        for (let i = 0; i < state.groupN; i++) {
+          const card = document.getElementById(`student-card-${i}`);
+          const badge = document.getElementById(`badge-${i}`);
+          const nameInput = document.getElementById(`name-input-${i}`);
+          const idInput = document.getElementById(`id-input-${i}`);
+          const nameErr = document.getElementById(`name-err-${i}`);
+          const idErr = document.getElementById(`id-err-${i}`);
+
+          const nameRes = validateName(state.drafts[i].name);
+          const idRes = extractIdValue(state.drafts[i].id);
+          let hasErr = false;
+
+          if (!nameRes.valid) {
+            nameInput.classList.add('input-invalid');
+            nameErr.textContent = nameRes.error;
+            nameErr.classList.add('visible');
+            errors.push(`Student #${i + 1} Name: ${nameRes.error}`);
+            if (!firstBadInput) firstBadInput = nameInput;
+            hasErr = true;
+          }
+
+          if (!idRes.valid) {
+            idInput.classList.add('input-invalid');
+            idErr.textContent = idRes.error;
+            idErr.classList.add('visible');
+            errors.push(`Student #${i + 1} Matric ID: ${idRes.error}`);
+            if (!firstBadInput) firstBadInput = idInput;
+            hasErr = true;
+          }
+
+          if (hasErr) {
+            badge.classList.remove('inverted');
+            badge.classList.add('error-pill');
+            badge.textContent = 'Invalid';
+            card.classList.add('has-error');
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+          } else {
+            validated.push({
+              name: nameRes.value,
+              id: state.drafts[i].id,
+              val: idRes.val,
+              highlightIndices: idRes.highlightIndices
+            });
+          }
+        }
+
+        const alertEl = document.getElementById('step1Alert');
+        const alertList = document.getElementById('step1AlertList');
+
+        if (errors.length > 0) {
+          alertList.innerHTML = errors.map(err => `<li>${escapeHtml(err)}</li>`).join('');
+          alertEl.classList.remove('hidden');
+          if (firstBadInput) firstBadInput.focus();
+          return;
+        }
+
+        alertEl.classList.add('hidden');
+        state.students = validated;
+        setStage(2);
+      });
+
+      // =======================================================================
+      // STEPS 2 & 3: TASK A (EVEN) & TASK B (ODD)
+      // =======================================================================
+      function renderParityStage(targetParity, containerId) {
+        const container = document.getElementById(containerId);
+        const label = targetParity === 0 ? 'Even' : 'Odd';
+        const matches = state.students.filter(s => (s.val & 1) === targetParity);
+
+        const metricHtml = `
+          <div class="metric-card">
+            <div>
+              <div class="metric-label">Total ${label} Values</div>
+              <div class="metric-op">AND AL, 01h &rarr; LSB == ${targetParity}</div>
+            </div>
+            <div class="metric-value">${matches.length}</div>
+          </div>
+        `;
+
+        let listHtml = '';
+        if (matches.length === 0) {
+          listHtml = `<div class="empty-state">(No matching values found)</div>`;
+        } else {
+          listHtml = `<div class="result-cards">` + matches.map((s, idx) => `
+            <div class="result-row">
+              <div class="result-identity">
+                <span class="result-index">${idx + 1}</span>
+                <div>
+                  <div class="result-name">${escapeHtml(s.name)}</div>
+                  <div class="result-id">${escapeHtml(s.id)}</div>
+                </div>
+              </div>
+              <div class="result-metrics">
+                <span class="val-highlight">Value: ${s.val}</span>
+                <span class="binary-wrap">${renderBinaryHtml(s.val)}</span>
+                <span class="pill-badge inverted">LSB = ${targetParity}</span>
+              </div>
+            </div>
+          `).join('') + `</div>`;
+        }
+
+        container.innerHTML = metricHtml + listHtml;
+      }
+
+      // =======================================================================
+      // STEP 4: ENTERED RECORDS & EMU8086 OUTPUT LOG
+      // =======================================================================
+      function renderRecordsStage() {
+        const rows = state.students.map((s, idx) => {
+          const isEven = (s.val & 1) === 0;
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${escapeHtml(s.name)}</strong></td>
+              <td class="mono-sm">${renderIdHighlightHtml(s.id, s.highlightIndices)}</td>
+              <td class="mono"><strong>${s.val}</strong></td>
+              <td class="mono-sm">${renderBinaryHtml(s.val)}</td>
+              <td><span class="pill-badge ${isEven ? 'inverted' : ''}">${isEven ? 'Even' : 'Odd'}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('recordsTableWrap').innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Matric ID</th>
+                <th>Extracted Value</th>
+                <th>8-Bit Binary</th>
+                <th>Parity</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+        const evens = state.students.filter(s => (s.val & 1) === 0);
+        const odds = state.students.filter(s => (s.val & 1) === 1);
+
+        const recLines = state.students
+          .map((s, i) => `${i + 1}. ${s.name} | ID: ${s.id} | Val: ${s.val}`)
+          .join('\n');
+
+        const evenLines = evens.length
+          ? evens.map((s, i) => `  ${i + 1}. ${s.name} -> Value: ${s.val}`).join('\n')
+          : '  (No matching values found)';
+
+        const oddLines = odds.length
+          ? odds.map((s, i) => `  ${i + 1}. ${s.name} -> Value: ${s.val}`).join('\n')
+          : '  (No matching values found)';
+
+        document.getElementById('emuOutputLog').textContent =
+`================================================
+   WELCOME TO UPNM MICROPROCESSOR PBL (SET 03)
+      ODD & EVEN CLASSIFICATION SYSTEM
+================================================
+
+--- Entered Group Records ---
+${recLines}
+
+[Task A] Even Extracted Values:
+${evenLines}
+Total Even Values: ${evens.length}
+
+[Task B] Odd Extracted Values:
+${oddLines}
+Total Odd Values: ${odds.length}`;
+      }
+
+      // =======================================================================
+      // BUTTON HANDLERS
+      // =======================================================================
+      document.getElementById('btnSize2').addEventListener('click', function () {
+        if (state.groupN === 2) return;
+        state.groupN = 2;
+        state.maxUnlocked = 1;
+        updateStepper();
+        renderStep1();
+      });
+
+      document.getElementById('btnSize3').addEventListener('click', function () {
+        if (state.groupN === 3) return;
+        state.groupN = 3;
+        state.maxUnlocked = 1;
+        updateStepper();
+        renderStep1();
+      });
+
+      document.getElementById('btnLoadSample').addEventListener('click', function () {
+        state.groupN = 3;
+        state.drafts = [
+          { name: 'Ali', id: 'UPNM22014' },
+          { name: 'Siti', id: 'ST2230500' },
+          { name: 'Adam', id: 'B20240027' }
+        ];
+        state.maxUnlocked = 1;
+        updateStepper();
+        renderStep1();
+      });
+
+      document.getElementById('btnBackToStep1').addEventListener('click', function () { setStage(1); });
+      document.getElementById('btnNextToOdd').addEventListener('click', function () { setStage(3); });
+      document.getElementById('btnBackToEven').addEventListener('click', function () { setStage(2); });
+      document.getElementById('btnNextToRecords').addEventListener('click', function () { setStage(4); });
+      document.getElementById('btnBackToOdd').addEventListener('click', function () { setStage(3); });
+      document.getElementById('btnEditGroup').addEventListener('click', function () { setStage(1); });
+
+      document.getElementById('btnToggleLog').addEventListener('click', function () {
+        state.logVisible = !state.logVisible;
+        document.getElementById('emuOutputLog').classList.toggle('hidden', !state.logVisible);
+        this.textContent = state.logVisible ? 'Hide Log' : 'Show Log';
+      });
+
+      function openTutorial() {
+        state.tutIndex = 0;
+        setStage(0);
+      }
+
+      function resetSession() {
+        state.tutIndex = 0;
+        state.groupN = 2;
+        state.maxUnlocked = 0;
+        state.students = [];
+        state.drafts = [
+          { name: '', id: '' },
+          { name: '', id: '' },
+          { name: '', id: '' }
+        ];
+        setStage(0);
+      }
+
+      document.getElementById('btnHeaderTutorial').addEventListener('click', openTutorial);
+      document.getElementById('btnHeaderReset').addEventListener('click', resetSession);
+      document.getElementById('btnNewSession').addEventListener('click', resetSession);
+
+      // Start on Stage 0 (Tutorial Briefing)
+      setStage(0);
+    })();
+  </script>
+</body>
+</html>
